@@ -122,8 +122,6 @@ class BioRiskBasic(object):
         self.avg_pa_score = np.mean(self.pa_raster[self.valid_mask])
 
         self.avg_ch_score = np.mean(self.ch_raster[self.valid_mask])
-        self.avg_risk_score = np.mean(risk_raster[self.valid_mask])
-        self.avg_risk_score_text = self._class_from_value_and_thresholds(self.avg_risk_score)
         self.avg_sri_score = np.mean(self.sri_raster[self.valid_mask])
         self.avg_sri_score_text = self._class_from_value_and_thresholds(self.avg_sri_score)
 
@@ -148,4 +146,7 @@ class BioRiskBasic(object):
                 (1 - self.sri_raster[self.valid_mask])
             ) / 2
         self.post_processing()
+
+        self.avg_risk_score = np.mean(risk_raster[self.valid_mask])
+        self.avg_risk_score_text = self._class_from_value_and_thresholds(self.avg_risk_score)
         return risk_raster

@@ -387,7 +387,7 @@ class BiofinMAPriorityModelWrapper(object):
         self.cr_dominant_class = cr_category_info[cr_classes[np.argmax(cr_counts)]]['label']
 
         risk_category_info = BiofinBiodiversityRiskModelWrapper.get_category_info(self.risk_model)
-        risk_classes, risk_counts = np.unique(cr_raster_cls[valid_mask], return_counts=True)
+        risk_classes, risk_counts = np.unique(risk_raster_cls[valid_mask], return_counts=True)
         self.risk_dominant_class = risk_category_info[risk_classes[np.argmax(risk_counts)]]['label']
 
         perc_cat = self.calculate_categories_percentages(priority_raster)
