@@ -29,11 +29,12 @@ class Application(FastAPI):
         self.setup_database()
         self.api_version = 'v1'
         self.api_versioned_root_path = f'/api/{self.api_version}'
-        self.include_router(hsi_router, prefix=f"{self.api_versioned_root_path}/hsi")
-        self.include_router(sri_router, prefix=f"{self.api_versioned_root_path}/sri")
-        self.include_router(others_router, prefix=f"{self.api_versioned_root_path}/others")
-        self.include_router(risk_router, prefix=f"{self.api_versioned_root_path}/risk")
-        self.include_router(ma_priorities_router, prefix=f"{self.api_versioned_root_path}/management-actions")
+
+        self.include_router(hsi_router, prefix=f"{self.api_versioned_root_path}/hsi", tags=["vulnerability-index"])
+        self.include_router(sri_router, prefix=f"{self.api_versioned_root_path}/sri", tags=["vulnerability-index"])
+        self.include_router(others_router, prefix=f"{self.api_versioned_root_path}/others", tags=["vulnerability-index"])
+        self.include_router(risk_router, prefix=f"{self.api_versioned_root_path}/risk", tags=["vulnerability-index"])
+        self.include_router(ma_priorities_router, prefix=f"{self.api_versioned_root_path}/management-actions", tags=["vulnerability-index"])
 
     def setup_database(self):
         """Setup database lifecycle handlers"""
