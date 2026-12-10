@@ -504,12 +504,19 @@ class SpeciesHabitatSuitabilityUtils():
                     .reproject(crs='EPSG:4326', scale=self.config.GRAIN_SIZE).toFloat().rename('TCC'))
             env = elevation.addBands([hillshade, slope, tcc])
 
-            # filename = os.path.join(self.config.INPUT_DIR, "elev_hs_slope_tcc_1km.tif")
-            filename = self.config.ENV_1KM_DRIVE
 
             # Convert EE image to local GeoTIFF
-            env_clipped = env.clip(aoi if aoi is not None else ee.Geometry.Rectangle(aoi_bbox))
-            geemap.ee_export_image(env_clipped, filename=filename, scale=self.config.GRAIN_SIZE, region=aoi if aoi is not None else ee.Geometry.Rectangle(aoi_bbox))
+            aoi_geom = aoi if aoi is not None else ee.Geometry.Rectangle(aoi_bbox)
+            self.export_image_chunked(
+                image=env,                      # don't pre-clip; the function clips each tile and then the polygon
+                filename=self.config.ENV_1KM_DRIVE,
+                region=aoi_geom,
+                scale=self.config.GRAIN_SIZE,
+            )
+            # filename = os.path.join(self.config.INPUT_DIR, "elev_hs_slope_tcc_1km.tif")
+            # filename = self.config.ENV_1KM_DRIVE
+            # env_clipped = env.clip(aoi if aoi is not None else ee.Geometry.Rectangle(aoi_bbox))
+            # geemap.ee_export_image(env_clipped, filename=filename, scale=self.config.GRAIN_SIZE, region=aoi if aoi is not None else ee.Geometry.Rectangle(aoi_bbox))
 
             print("✅ Local export: elev_hs_slope_tcc_1km.tif")
         except Exception as e:
